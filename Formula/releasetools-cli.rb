@@ -1,8 +1,8 @@
 class ReleasetoolsCli < Formula
   desc "Release tools for GitHub workflows and local use"
   homepage "https://release.tools"
-  url "https://github.com/releasetools/cli/releases/download/v0.4.5/releasetools.bash"
-  sha256 "556561e1bd595cbe83de5cba0d9d2e531fec71a4e55158c79ece2431a256fe24"
+  url "https://github.com/releasetools/cli/releases/download/v0.5.0/releasetools.bash"
+  sha256 "c585eae53475f8b199a8d39f794d9a52dfbfe2a96918c175125d0a46bb06123f"
   license "Apache-2.0"
   head "https://github.com/releasetools/cli.git", branch: "main"
 
