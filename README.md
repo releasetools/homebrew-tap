@@ -22,14 +22,43 @@ brew "releasetools-cli"
 
 ## Developers
 
-### Local development
+### Test a formula change
 
-See the following commands:
+Commit the change on a branch, because Homebrew reads only commits. Then audit it:
 
 ```shell
-
-### Check the formula
 make check
+```
+
+It points Homebrew at your checkout, runs `brew audit`, and points Homebrew back at
+the published tap, also when the audit fails.
+
+To install and run the changed formula as well, switch by hand:
+
+```shell
+make local
+brew reinstall releasetools/tap/releasetools-cli
+brew test releasetools/tap/releasetools-cli
+make published
+```
+
+| Command | What Homebrew reads afterwards |
+| --- | --- |
+| `make local` | the commit checked out here, until you switch back |
+| `make published` | `main` on GitHub |
+
+Always finish with `make published`. Until then, `brew update` sees only what your
+checkout has, and new releases do not reach you. The switch leaves the installed
+version in place, so run `brew reinstall releasetools/tap/releasetools-cli` after it
+to go back to the published one.
+
+Homebrew loads formulae only from sources that you trust, and it counts each checkout
+and GitHub as separate sources. When it answers "Refusing to load formula", trust the
+source that it reads at that moment, once:
+
+```shell
+make local # or: make published
+brew trust releasetools/tap
 ```
 
 ### Update the formula version
